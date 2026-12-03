@@ -15,7 +15,7 @@
 <meta name="description" content="Oommen & Company turns messy, manual business operations into software that runs itself — data infrastructure, automation, dashboards, and custom internal tools. Chicago / DuPage County, IL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fbfaf8;
@@ -126,6 +126,59 @@
   }
   .proof-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.9rem; color: var(--accent); line-height: 1.1; }
   .proof-label { font-size: 0.76rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.35; }
+
+  /* ---------- PQC ---------- */
+  .pqc-strip {
+    display: block; background: #0b1220; color: #eef2f6; text-align: center; text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; line-height: 1.45; padding: 0.6rem 1.5rem;
+  }
+  .pqc-strip b { color: #ffb020; font-weight: 600; }
+  .pqc-strip .go { border-bottom: 1px solid rgba(238,242,246,.4); transition: border-color .18s; }
+  .pqc-strip:hover .go { border-bottom-color: #eef2f6; }
+  .pqc {
+    --pqc-bg: #0b1220; --pqc-panel: #0f1828; --pqc-ink: #eef2f6; --pqc-body: #c5ceda;
+    --pqc-muted: #9aa7b8; --pqc-line: #2b3648; --pqc-accent: #ffb020;
+    --pqc-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    --pqc-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--pqc-bg);
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 56px 56px; color: var(--pqc-ink);
+  }
+  .pqc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+  .pqc-label {
+    font-family: var(--pqc-mono); font-weight: 500; font-size: 0.78rem;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--pqc-accent);
+  }
+  .pqc h2 {
+    font-family: var(--pqc-display); font-weight: 700; font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; margin: 1rem 0 1.1rem;
+  }
+  .pqc-lede { font-size: 1.12rem; line-height: 1.5; color: var(--pqc-body); max-width: 46ch; margin-bottom: 1.9rem; }
+  .pqc .cta-row { gap: 1.2rem; }
+  .btn-pqc { background: var(--pqc-accent); color: #0b1220; border-radius: 0; font-family: var(--pqc-display); font-size: 1.05rem; }
+  .btn-pqc:hover { background: #ffc24d; transform: translateY(-2px); }
+  .pqc-who { font-size: 0.9rem; line-height: 1.45; }
+  .pqc-who strong { display: block; font-weight: 600; }
+  .pqc-who a { font-family: var(--pqc-mono); font-weight: 500; font-size: 0.85rem; text-decoration: none; }
+  .pqc-who a:hover { color: var(--pqc-accent); }
+  .pqc-card { border: 1px solid var(--pqc-line); background: var(--pqc-panel); padding: 1.25rem 1.5rem; margin-bottom: 0.9rem; }
+  .pqc-card p { font-size: 1.08rem; line-height: 1.38; font-weight: 500; margin-top: 0.6rem; }
+  .pqc-card .quote { font-family: var(--pqc-display); font-size: 1.2rem; line-height: 1.3; }
+  .pqc-card .src { font-size: 0.82rem; font-weight: 400; line-height: 1.5; color: var(--pqc-muted); }
+  .pqc-card .src a { color: var(--pqc-ink); white-space: nowrap; }
+  .pqc-card .src a:hover { color: var(--pqc-accent); }
+  .pqc-bar { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; margin-top: 1.1rem; }
+  .pqc-bar span { height: 20px; border: 2px solid #3a4658; }
+  .pqc-bar span:nth-child(n+6) { border: 0; background: var(--pqc-accent); }
+  .pqc-bar span:nth-child(6) { opacity: 0.3; }
+  .pqc-bar span:nth-child(7) { opacity: 0.6; }
+  .pqc-bar-labels {
+    display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem;
+    font-family: var(--pqc-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--pqc-muted);
+  }
+  .pqc-bar-labels span:last-child { color: var(--pqc-accent); text-align: right; }
+  .pqc-note { font-size: 0.82rem; line-height: 1.5; color: var(--pqc-muted); margin-top: 2rem; }
 
   /* ---------- SECTIONS ---------- */
   section { padding: 5rem 0; }
@@ -286,6 +339,8 @@
   @media (max-width: 900px) {
     .feature { grid-template-columns: 1fr; gap: 1.6rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pqc-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+    .nav-pqc { display: none; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .proof-inner { grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1rem; }
     .proof-item:nth-child(4)::before, .proof-item:nth-child(1)::before { display: none; }
@@ -306,10 +361,13 @@
 </head>
 <body>
 
+<a href="#pqc" class="pqc-strip"><b>NSA, Dec. 2, 2026:</b> “immediately accelerate the transition to post-quantum cryptography.” <span class="go">See how I help small businesses get ready →</span></a>
+
 <nav>
   <div class="nav-inner">
     <a href="#top" class="logo">Oommen <span class="amp">&amp;</span> <span class="co">Company</span></a>
     <ul>
+      <li class="nav-pqc"><a href="#pqc">Post-Quantum</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Case Studies</a></li>
       <li><a href="#about">About</a></li>
@@ -333,6 +391,42 @@
     </div>
   </div>
 </header>
+
+<!-- PQC -->
+<section class="pqc" id="pqc">
+  <div class="wrap">
+    <div class="pqc-grid">
+      <div>
+        <div class="pqc-label">Post-quantum transition for small business</div>
+        <h2>Get your small business ready for post-quantum encryption.</h2>
+        <p class="pqc-lede">I help small businesses inventory where their encryption lives, plan the move to post-quantum cryptography (PQC), and make the switch.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-pqc">Book a PQC readiness check <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <div class="pqc-who"><strong>Devin Oommen, Oommen &amp; Company LLC</strong><a href="mailto:devin@oommen.org?subject=PQC%20readiness%20check">devin@oommen.org</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="pqc-card">
+          <div class="pqc-label">NSA · Dec. 2, 2026</div>
+          <p class="quote">“Organizations must prioritize the transition to PQC before outdated systems can be exploited.”</p>
+          <p class="src">From an NSA release addressed to owners, operators and vendors of National Security Systems. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/" target="_blank" rel="noopener">Read the release ↗</a></p>
+        </div>
+        <div class="pqc-card">
+          <div class="pqc-label">Joint industry statement · Dec. 2, 2026</div>
+          <p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle “strongly support the guidance issued by the U.S. government urging organizations to move to” NIST's post-quantum standards.</p>
+          <p class="src">As posted by Cloudflare. <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">Read the government statement ↗</a></p>
+        </div>
+        <div class="pqc-card">
+          <div class="pqc-label">Cyber Verification Program</div>
+          <p>Enrolled in Anthropic's Cyber Verification Program, with access to Claude Mythos 5.2.</p>
+        </div>
+        <div class="pqc-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="pqc-bar-labels"><span>Today · RSA, ECC</span><span>Next · NIST PQC standards</span></div>
+      </div>
+    </div>
+    <p class="pqc-note">Oommen &amp; Company LLC is an independent firm, not affiliated with or endorsed by Anthropic, the NSA, or any company named here.</p>
+  </div>
+</section>
 
 <!-- PROOF BAR -->
 <div class="proof">
@@ -535,7 +629,7 @@
 
         <div class="form-row">
           <label for="f-pain">What's your biggest operational pain point right now?</label>
-          <textarea id="f-pain" name="pain_point" required placeholder="e.g. We re-key inventory by hand every week · our reports take two days to pull · our systems don't talk to each other…"></textarea>
+          <textarea id="f-pain" name="pain_point" required placeholder="e.g. We re-key inventory by hand every week · our reports take two days to pull · our systems don't talk to each other · we need a plan for post-quantum encryption…"></textarea>
         </div>
 
         <button type="submit" id="submit-btn" class="btn btn-primary">Send &amp; see next steps</button>
