@@ -203,7 +203,7 @@
   }
   .svc h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
   .svc p { font-size: 0.93rem; color: var(--muted); line-height: 1.6; }
-  .svc.quiet { background: transparent; border-style: dashed; }
+  .svc.quiet { background: transparent; border-style: dashed; grid-column: 1 / -1; }
   .svc.quiet .dot { background: var(--sand); color: var(--muted); }
   .svc-feature {
     background: var(--accent-soft); border: 1px solid #cfe2da; border-radius: 14px;
@@ -480,6 +480,11 @@
         <h3>Web Scraping &amp; Data Collection</h3>
         <p>The data you need is online but has no download button — competitor pricing, public records, government sites. I build collectors that gather and structure it for you.</p>
       </div>
+      <div class="svc">
+        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h3>Websites &amp; Online Booking</h3>
+        <p>A site built for local search and for phones, where customers book without calling. Connected to the booking and review tools you already use.</p>
+      </div>
       <div class="svc quiet">
         <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
         <h3>Civic &amp; Public-Records Data</h3>
@@ -495,7 +500,7 @@
     <div class="section-head">
       <div class="kicker">Selected work</div>
       <h2>Real engagements, and what changed</h2>
-      <p>What these systems replaced, and what they delivered. Client identities kept private.</p>
+      <p>What these systems replaced, and what they delivered. Clients named only with their permission.</p>
     </div>
 
     <!-- FEATURE 1 -->
@@ -527,6 +532,21 @@
     </article>
 
     <!-- FEATURE 3 -->
+    <article class="feature">
+      <div class="left">
+        <span class="tag">Websites &amp; Online Booking</span>
+        <h3>A parked domain → a site that takes bookings</h3>
+        <span class="client-pill">Bladed Barbers · Schaumburg, IL · ongoing</span>
+        <div style="margin-top:1.1rem;"><a href="https://bladedbarbers.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;border-bottom:1px solid transparent;">Visit the live site ↗</a></div>
+      </div>
+      <div class="right">
+        <div class="pwb"><div class="lab">The problem</div><p>The shop's domain showed a registrar's ad page.</p></div>
+        <div class="pwb"><div class="lab">What I built</div><p>A site where every Book button opens the shop's calendar without leaving the page, for the shop or for one barber. The Google rating and reviews come straight from Google, and new gallery photos come in from a shared folder the owners drop them into. Plus search-ready pages, a launch plan, and designs for flyers, business cards, and a counter card with a QR code for reviews.</p></div>
+        <div class="pwb result"><div class="result-box"><div class="lab">The result</div><p>Live at bladedbarbers.com · booking from every page · Google reviews on the site · 270 automated checks before any change goes live.</p></div></div>
+      </div>
+    </article>
+
+    <!-- FEATURE 4 -->
     <article class="feature">
       <div class="left">
         <span class="tag">Data Platform</span>
