@@ -217,9 +217,16 @@ a.inline:hover { border-bottom-color: var(--accent); }
 .case-grid--mini { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .case-grid--mini .case { padding: 1.4rem 1.5rem; }
 .case-grid--mini h3 { font-size: 1.2rem; margin: 0; }
+.case-grid--two { grid-template-columns: repeat(2, 1fr); }
 
 /* ---------- ALSO BUILT ---------- */
 .also { margin-top: 2.5rem; }
+.also-row { display: grid; grid-template-columns: 330px 1fr; gap: 1.5rem; align-items: start; }
+.case--tile { padding: 1.2rem; border-radius: 16px; }
+.case--tile > .shot { margin: -0.55rem -0.55rem 1.1rem; border-radius: 10px; }
+.case--tile .tag { margin-bottom: 0.6rem; }
+.case--tile h3 { font-size: 1.2rem; margin-bottom: 0; }
+.case--tile .res { margin: 0.7rem 0 0.9rem; font-size: 0.85rem; }
 .also .lab, .case-more .lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-soft); margin-bottom: 0.9rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .chip {
@@ -246,6 +253,7 @@ a.inline:hover { border-bottom-color: var(--accent); }
 .case-look h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 2rem; }
 .case-look .shot-fig + .shot-fig { margin-top: 3rem; }
 .case-more { padding: 3.5rem 0 4.5rem; border-top: 1px solid var(--line); }
+.case-body + .case-more { margin-top: 2.5rem; }
 .contact--band { padding: 4.5rem 1.5rem; }
 .contact--band p { margin-bottom: 1.8rem; }
 
@@ -340,6 +348,7 @@ footer a { color: var(--accent); text-decoration: none; }
   .case-grid { grid-template-columns: 1fr; }
   .case { padding: 1.4rem; }
   .case > .shot { margin: -0.7rem -0.7rem 1.3rem; }
+  .also-row { grid-template-columns: 1fr; }
   .case-hero .live { display: table; margin: 0.9rem 0 0; }
   .proof-inner { grid-template-columns: repeat(2, 1fr); }
   .proof-item::before { display: none !important; }
