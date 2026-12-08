@@ -11,365 +11,22 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oommen & Company — Data Infrastructure, Automation & Operations</title>
-<meta name="description" content="Oommen & Company turns messy, manual business operations into software that runs itself — data infrastructure, automation, dashboards, and custom internal tools. Chicago / DuPage County, IL.">
+<title>Oommen &amp; Company — Operations Software, Websites and Data Platforms</title>
+<meta name="description" content="Oommen &amp; Company builds operations software, websites with online booking, and data platforms for small and mid-sized businesses. Chicago and DuPage County, IL.">
+<link rel="canonical" href="https://devinoommen.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fbfaf8;
-    --card: #ffffff;
-    --ink: #111418;
-    --accent: #1f6f5c;
-    --accent-dark: #185845;
-    --accent-soft: #e7f0ec;
-    --sand: #ece7dd;
-    --muted: #6b7280;
-    --muted-soft: #9aa0a6;
-    --line: #e7e3da;
-    --shadow: 0 1px 2px rgba(17,20,24,.04), 0 12px 32px rgba(17,20,24,.05);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
-
-  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; }
-
-  a { color: inherit; }
-
-  .accent { color: var(--accent); }
-
-  /* ---------- NAV ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(251,250,248,.85);
-    backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .logo {
-    font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.18rem;
-    letter-spacing: -0.01em; text-decoration: none; color: var(--ink);
-  }
-  .logo .amp { color: var(--accent); }
-  .logo .co { color: var(--muted); font-weight: 500; }
-  nav ul { list-style: none; display: flex; align-items: center; gap: 1.9rem; }
-  nav ul a {
-    text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500;
-    transition: color .18s;
-  }
-  nav ul a:hover { color: var(--ink); }
-  .nav-cta {
-    background: var(--accent); color: #fff !important; padding: 0.5rem 1.05rem;
-    border-radius: 8px; font-size: 0.85rem !important; font-weight: 600 !important;
-    transition: background .18s, transform .18s;
-  }
-  .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
-
-  /* ---------- BUTTONS ---------- */
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.85rem 1.5rem; border-radius: 9px; font-weight: 600; font-size: 0.95rem;
-    text-decoration: none; cursor: pointer; border: 1.5px solid transparent;
-    transition: all .2s;
-  }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(31,111,92,.22); }
-  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(31,111,92,.28); }
-  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-  .btn-ghost:hover { border-color: var(--ink); background: #fff; }
-
-  /* ---------- HERO ---------- */
-  .hero { padding: 6rem 0 4rem; animation: fadeUp .8s ease both; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-  .eyebrow {
-    display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--accent);
-    background: var(--accent-soft); padding: 0.4rem 0.85rem; border-radius: 100px; margin-bottom: 1.6rem;
-  }
-  .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); max-width: 16ch; margin-bottom: 1.5rem; }
-  .hero .sub { font-size: 1.18rem; color: var(--muted); max-width: 60ch; margin-bottom: 2.3rem; line-height: 1.62; }
-  .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
-  .flex-link {
-    font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none;
-    margin-left: 0.4rem; border-bottom: 1px solid transparent; transition: border-color .2s;
-  }
-  .flex-link:hover { border-bottom-color: var(--accent); }
-
-  /* ---------- PROOF BAR ---------- */
-  .proof {
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    background: #fff;
-  }
-  .proof-inner {
-    max-width: 1080px; margin: 0 auto; padding: 2.4rem 1.5rem;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
-  }
-  .proof-item { text-align: center; padding: 0 0.5rem; position: relative; }
-  .proof-item + .proof-item::before {
-    content: ""; position: absolute; left: 0; top: 12%; height: 76%; width: 1px; background: var(--line);
-  }
-  .proof-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.9rem; color: var(--accent); line-height: 1.1; }
-  .proof-label { font-size: 0.76rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.35; }
-
-  /* ---------- PQC ---------- */
-  .pqc-strip {
-    display: block; background: #0b1220; color: #eef2f6; text-align: center; text-decoration: none;
-    font-size: 0.85rem; font-weight: 500; line-height: 1.45; padding: 0.6rem 1.5rem;
-  }
-  .pqc-strip b { color: #ffb020; font-weight: 600; }
-  .pqc-strip .go { border-bottom: 1px solid rgba(238,242,246,.4); transition: border-color .18s; }
-  .pqc-strip:hover .go { border-bottom-color: #eef2f6; }
-  .pqc {
-    --pqc-bg: #0b1220; --pqc-panel: #0f1828; --pqc-ink: #eef2f6; --pqc-body: #c5ceda;
-    --pqc-muted: #9aa7b8; --pqc-line: #2b3648; --pqc-accent: #ffb020;
-    --pqc-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-    --pqc-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-    background-color: var(--pqc-bg);
-    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-    background-size: 56px 56px; color: var(--pqc-ink);
-  }
-  .pqc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
-  .pqc-label {
-    font-family: var(--pqc-mono); font-weight: 500; font-size: 0.78rem;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--pqc-accent);
-  }
-  .pqc h2 {
-    font-family: var(--pqc-display); font-weight: 700; font-size: clamp(2rem, 4.2vw, 3rem);
-    line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; margin: 1rem 0 1.1rem;
-  }
-  .pqc-lede { font-size: 1.12rem; line-height: 1.5; color: var(--pqc-body); max-width: 46ch; margin-bottom: 1.9rem; }
-  .pqc .cta-row { gap: 1.2rem; }
-  .btn-pqc { background: var(--pqc-accent); color: #0b1220; border-radius: 0; font-family: var(--pqc-display); font-size: 1.05rem; }
-  .btn-pqc:hover { background: #ffc24d; transform: translateY(-2px); }
-  .pqc-who { font-size: 0.9rem; line-height: 1.45; }
-  .pqc-who strong { display: block; font-weight: 600; }
-  .pqc-who a { font-family: var(--pqc-mono); font-weight: 500; font-size: 0.85rem; text-decoration: none; }
-  .pqc-who a:hover { color: var(--pqc-accent); }
-  .pqc-card { border: 1px solid var(--pqc-line); background: var(--pqc-panel); padding: 1.25rem 1.5rem; margin-bottom: 0.9rem; }
-  .pqc-card p { font-size: 1.08rem; line-height: 1.38; font-weight: 500; margin-top: 0.6rem; }
-  .pqc-card .quote { font-family: var(--pqc-display); font-size: 1.2rem; line-height: 1.3; }
-  .pqc-card .src { font-size: 0.82rem; font-weight: 400; line-height: 1.5; color: var(--pqc-muted); }
-  .pqc-card .src a { color: var(--pqc-ink); white-space: nowrap; }
-  .pqc-card .src a:hover { color: var(--pqc-accent); }
-  .pqc-bar { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; margin-top: 1.1rem; }
-  .pqc-bar span { height: 20px; border: 2px solid #3a4658; }
-  .pqc-bar span:nth-child(n+6) { border: 0; background: var(--pqc-accent); }
-  .pqc-bar span:nth-child(6) { opacity: 0.3; }
-  .pqc-bar span:nth-child(7) { opacity: 0.6; }
-  .pqc-bar-labels {
-    display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.5rem;
-    font-family: var(--pqc-mono); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--pqc-muted);
-  }
-  .pqc-bar-labels span:last-child { color: var(--pqc-accent); text-align: right; }
-  .pqc-note { font-size: 0.82rem; line-height: 1.5; color: var(--pqc-muted); margin-top: 2rem; }
-
-  /* ---------- SECTIONS ---------- */
-  section { padding: 5rem 0; }
-  .section-head { max-width: 60ch; margin-bottom: 3rem; }
-  .section-head h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 0.75rem; }
-  .section-head p { color: var(--muted); font-size: 1.08rem; }
-  .kicker {
-    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 0.85rem;
-  }
-
-  /* ---------- SERVICES ---------- */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .svc {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.7rem;
-    transition: transform .22s, box-shadow .22s, border-color .22s;
-  }
-  .svc:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #d8d2c6; }
-  .svc .dot {
-    width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
-    display: flex; align-items: center; justify-content: center; margin-bottom: 1.1rem;
-  }
-  .svc h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
-  .svc p { font-size: 0.93rem; color: var(--muted); line-height: 1.6; }
-  .svc.quiet { background: transparent; border-style: dashed; grid-column: 1 / -1; }
-  .svc.quiet .dot { background: var(--sand); color: var(--muted); }
-  .svc-feature {
-    background: var(--accent-soft); border: 1px solid #cfe2da; border-radius: 14px;
-    padding: 1.7rem 1.9rem; margin-bottom: 1.25rem;
-    display: flex; gap: 1.3rem; align-items: flex-start;
-  }
-  .svc-feature .dot { background: var(--accent); color: #fff; flex-shrink: 0; }
-  .svc-feature h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
-  .svc-feature p { font-size: 0.97rem; color: #2c3036; line-height: 1.62; max-width: 72ch; }
-
-  /* ---------- CASE STUDIES ---------- */
-  #work { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); border-top: 1px solid var(--line); }
-  .feature {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 2.4rem; margin-bottom: 1.5rem; box-shadow: var(--shadow);
-    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2.5rem; align-items: start;
-  }
-  .feature .left .tag {
-    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-soft); padding: 0.3rem 0.7rem; border-radius: 6px; margin-bottom: 1rem;
-  }
-  .feature .left h3 { font-size: 1.6rem; line-height: 1.15; margin-bottom: 1rem; }
-  .client-pill {
-    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--muted); border: 1px solid var(--line); border-radius: 100px; padding: 0.35rem 0.85rem;
-  }
-  .pwb { margin-bottom: 1.3rem; }
-  .pwb:last-child { margin-bottom: 0; }
-  .pwb .lab {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--muted-soft); margin-bottom: 0.3rem;
-  }
-  .pwb p { font-size: 0.97rem; color: #2c3036; line-height: 1.6; }
-  .pwb.result p { color: var(--accent-dark); font-weight: 600; }
-  .result-box {
-    border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0;
-    padding: 0.85rem 1.1rem;
-  }
-  .result-box .lab { color: var(--accent); }
-  .result-box p { color: var(--accent-dark); font-weight: 600; font-size: 0.95rem; }
-
-  .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 0.25rem; }
-  .case {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.7rem;
-    transition: transform .22s, box-shadow .22s, border-color .22s;
-  }
-  .case:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #d8d2c6; }
-  .case .tag {
-    display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 0.7rem;
-  }
-  .case h3 { font-size: 1.22rem; margin-bottom: 0.5rem; }
-  .case .client-pill { margin-bottom: 0.9rem; }
-  .case p { font-size: 0.9rem; color: var(--muted); line-height: 1.58; }
-  .case .res { margin-top: 0.85rem; font-size: 0.88rem; font-weight: 600; color: var(--accent-dark); }
-  .case a.inline { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .case a.inline:hover { text-decoration: underline; }
-
-  /* ---------- ALSO BUILT ---------- */
-  .also { margin-top: 2.5rem; }
-  .also .lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-soft); margin-bottom: 0.9rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .chip {
-    font-size: 0.82rem; color: #3a3f45; background: #fff; border: 1px solid var(--line);
-    padding: 0.45rem 0.85rem; border-radius: 8px;
-  }
-  .chip a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  .chip a:hover { text-decoration: underline; }
-
-  /* ---------- ABOUT ---------- */
-  #about { border-top: 1px solid var(--line); }
-  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: start; }
-  .about-grid p { color: #3a3f45; font-size: 1rem; margin-bottom: 1.1rem; line-height: 1.7; }
-  .panel-lab { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-soft); margin-bottom: 0.9rem; }
-  .tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .tool { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 0.32rem 0.7rem; background: #fff; }
-  .recog { margin-top: 1.8rem; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
-
-  /* ---------- CONTACT ---------- */
-  .contact { background: var(--ink); color: #fff; text-align: center; padding: 5.5rem 1.5rem; }
-  .contact h2 { color: #fff; font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: 1rem; }
-  .contact p { color: #b6bcc4; font-size: 1.1rem; max-width: 48ch; margin: 0 auto 2.2rem; }
-  .contact .btn-primary { background: var(--accent); }
-  .contact .btn-primary:hover { background: #2a8a73; }
-  .contact .links { margin-top: 1.4rem; }
-  .contact .links a { color: #cdd3da; text-decoration: none; font-size: 0.92rem; font-weight: 500; margin: 0 0.6rem; }
-  .contact .links a:hover { color: #fff; }
-
-  /* ---------- CONTACT FORM ---------- */
-  .contact-inner { max-width: 640px; margin: 0 auto; }
-  .form-card {
-    background: #fff; color: var(--ink); border-radius: 16px; padding: 2rem;
-    margin: 2.2rem 0 0; text-align: left; box-shadow: 0 24px 60px rgba(0,0,0,.3);
-  }
-  .form-row { margin-bottom: 1rem; }
-  .form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .form-card label { display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 0.35rem; }
-  .form-card label .opt { font-weight: 400; color: #9ca3af; }
-  .form-card input, .form-card select, .form-card textarea {
-    width: 100%; padding: 0.7rem 0.85rem; font-size: 0.95rem; font-family: inherit; color: var(--ink);
-    border: 1px solid var(--line); border-radius: 9px; background: #fbfaf8;
-    transition: border-color .15s, box-shadow .15s, background .15s;
-  }
-  .form-card input:focus, .form-card select:focus, .form-card textarea:focus {
-    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,111,92,.15); background: #fff;
-  }
-  .form-card textarea { min-height: 100px; resize: vertical; }
-  .form-card .btn-primary { width: 100%; justify-content: center; margin-top: 0.4rem; }
-  .form-card .btn-primary:disabled { opacity: .65; cursor: default; }
-  .form-card .form-note { font-size: 0.78rem; color: var(--muted); margin: 0.85rem 0 0; text-align: center; }
-  #form-error { font-size: 0.85rem; color: #b91c1c; margin-top: 0.7rem; text-align: center; }
-  #form-error a { color: #b91c1c; }
-  #form-success { text-align: center; padding: 0.5rem 0; }
-  .success-check {
-    width: 54px; height: 54px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
-    display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 700; margin: 0 auto 1rem;
-  }
-  #form-success h3 { font-size: 1.45rem; margin-bottom: 0.5rem; color: var(--ink); }
-  #form-success p { color: #4b5563; font-size: 0.98rem; max-width: none; margin: 0 auto; }
-  #form-success .book-prompt { margin: 1.3rem 0 0.7rem; font-weight: 600; color: var(--ink); }
-  #book-btn { width: auto; }
-  .success-alt { margin-top: 1.4rem !important; font-size: 0.85rem !important; color: var(--muted) !important; }
-  .success-alt a { color: var(--accent); text-decoration: none; }
-  .contact-alt { margin-top: 1.7rem; font-size: 0.95rem; color: #b6bcc4; }
-  .contact-alt a { color: #fff; text-decoration: none; font-weight: 500; }
-  .contact-alt a:hover { text-decoration: underline; }
-
-  /* ---------- FOOTER ---------- */
-  footer { text-align: center; padding: 2rem 1.5rem; font-size: 0.82rem; color: var(--muted); }
-  footer a { color: var(--accent); text-decoration: none; }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 900px) {
-    .feature { grid-template-columns: 1fr; gap: 1.6rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .pqc-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-    .nav-pqc { display: none; }
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .proof-inner { grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1rem; }
-    .proof-item:nth-child(4)::before, .proof-item:nth-child(1)::before { display: none; }
-  }
-  @media (max-width: 680px) {
-    nav ul { display: none; }
-    .services-grid { grid-template-columns: 1fr; }
-    .case-grid { grid-template-columns: 1fr; }
-    .proof-inner { grid-template-columns: repeat(2, 1fr); }
-    .proof-item::before { display: none !important; }
-    section { padding: 3.5rem 0; }
-    .hero { padding: 3.5rem 0 2.5rem; }
-    .feature { padding: 1.7rem; }
-    .form-row.two { grid-template-columns: 1fr; }
-    .form-card { padding: 1.5rem; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
-<a href="#pqc" class="pqc-strip"><b>NSA, Dec. 2, 2026:</b> “immediately accelerate the transition to post-quantum cryptography.” <span class="go">See how I help small businesses get ready →</span></a>
 
 <nav>
   <div class="nav-inner">
     <a href="#top" class="logo">Oommen <span class="amp">&amp;</span> <span class="co">Company</span></a>
     <ul>
-      <li class="nav-pqc"><a href="#pqc">Post-Quantum</a></li>
-      <li><a href="#services">Services</a></li>
       <li><a href="#work">Case Studies</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact" class="nav-cta">Book a call</a></li>
     </ul>
@@ -381,52 +38,45 @@
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Data Infrastructure · Automation · Operations — Chicago / DuPage County, IL</span>
-    <h1>Stop doing things by hand.</h1>
-    <p class="sub">I'm Devin Oommen. I help small and mid-sized businesses replace manual operations — paper counts, scattered spreadsheets, systems that don't talk — with software that runs itself. I clean the data, build the tool, and make sure it holds up in production.</p>
+    <span class="eyebrow">Devin Oommen · Chicago and DuPage County, IL</span>
+    <h1>I build three things for small businesses.</h1>
+    <div class="offers">
+      <a class="offer-card" href="/work/coffee-roaster-inventory/">
+        <span class="shot shot--illus">
+          <img src="/assets/work/coffee-roaster-inventory/cover.svg" width="1600" height="1000" alt="Illustration: an inventory count screen on a phone beside a manager dashboard.">
+          <span class="shot-tag">Illustration</span>
+        </span>
+        <span class="offer-name">Operations software</span>
+        <span class="offer-line">Apps and automations that replace paper counts, re-keying and scattered spreadsheets.</span>
+        <span class="offer-go">See the inventory app →</span>
+      </a>
+      <a class="offer-card" href="/work/bladed-barbers/">
+        <span class="shot">
+          <img src="/assets/work/bladed-barbers/cover-800.webp"
+               srcset="/assets/work/bladed-barbers/cover-800.webp 800w, /assets/work/bladed-barbers/cover-1600.webp 1600w"
+               sizes="(max-width: 680px) 112px, (max-width: 900px) 200px, 330px" width="1600" height="1000" alt="The Bladed Barbers home page on a desktop screen, with a Book now button in the header.">
+        </span>
+        <span class="offer-name">Websites and booking</span>
+        <span class="offer-line">A site built for local search and for phones, where customers book without calling.</span>
+        <span class="offer-go">See Bladed Barbers →</span>
+      </a>
+      <a class="offer-card" href="/work/follow-the-money-il/">
+        <span class="shot">
+          <img src="/assets/work/follow-the-money-il/cover-800.webp"
+               srcset="/assets/work/follow-the-money-il/cover-800.webp 800w, /assets/work/follow-the-money-il/cover-1600.webp 1600w"
+               sizes="(max-width: 680px) 112px, (max-width: 900px) 200px, 330px" width="1600" height="1000" alt="A Follow The Money IL analytics page showing contributions by state and by city.">
+        </span>
+        <span class="offer-name">Data platforms</span>
+        <span class="offer-line">Pipelines and dashboards that pull scattered records into one place.</span>
+        <span class="offer-go">See Follow The Money IL →</span>
+      </a>
+    </div>
     <div class="cta-row">
       <a href="#contact" class="btn btn-primary">Book a free consultation</a>
-      <a href="#work" class="btn btn-ghost">See case studies</a>
-      <a href="https://www.followthemoneyil.com" target="_blank" rel="noopener" class="flex-link">Follow The Money IL ↗</a>
+      <a href="#work" class="btn btn-ghost">See all case studies</a>
     </div>
   </div>
 </header>
-
-<!-- PQC -->
-<section class="pqc" id="pqc">
-  <div class="wrap">
-    <div class="pqc-grid">
-      <div>
-        <div class="pqc-label">Post-quantum transition for small business</div>
-        <h2>Get your small business ready for post-quantum encryption.</h2>
-        <p class="pqc-lede">I help small businesses inventory where their encryption lives, get post-quantum cryptography (PQC) plans and dates from their vendors, and follow up until the changes are made.</p>
-        <div class="cta-row">
-          <a href="#contact" class="btn btn-pqc">Book a PQC readiness check <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-          <div class="pqc-who"><strong>Devin Oommen, Oommen &amp; Company LLC</strong><a href="mailto:devin@oommen.org?subject=PQC%20readiness%20check">devin@oommen.org</a></div>
-        </div>
-      </div>
-      <div>
-        <div class="pqc-card">
-          <div class="pqc-label">NSA · Dec. 2, 2026</div>
-          <p class="quote">“Organizations must prioritize the transition to PQC before outdated systems can be exploited.”</p>
-          <p class="src">From an NSA release addressed to owners, operators and vendors of National Security Systems. <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/" target="_blank" rel="noopener">Read the release ↗</a></p>
-        </div>
-        <div class="pqc-card">
-          <div class="pqc-label">Joint industry statement · Dec. 2, 2026</div>
-          <p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle “strongly support the guidance issued by the U.S. government urging organizations to move to” NIST's post-quantum standards.</p>
-          <p class="src">As posted by Cloudflare. <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">Read the government statement ↗</a></p>
-        </div>
-        <div class="pqc-card">
-          <div class="pqc-label">Cyber Verification Program</div>
-          <p>Enrolled in Anthropic's Cyber Verification Program, with access to Claude Mythos 5.2.</p>
-        </div>
-        <div class="pqc-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="pqc-bar-labels"><span>Today · RSA, ECC</span><span>Next · NIST PQC standards</span></div>
-      </div>
-    </div>
-    <p class="pqc-note">Oommen &amp; Company LLC is an independent firm, not affiliated with or endorsed by Anthropic, the NSA, or any company named here.</p>
-  </div>
-</section>
 
 <!-- PROOF BAR -->
 <div class="proof">
@@ -439,61 +89,6 @@
   </div>
 </div>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Services</div>
-      <h2>What I do</h2>
-      <p>Your data and your day-to-day should work for you, not the other way around.</p>
-    </div>
-    <div class="svc-feature">
-      <div class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6 12 3z"/><path d="M19 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></div>
-      <div>
-        <h3>AI &amp; Document Intelligence</h3>
-        <p>Turn documents, emails, and recorded meetings into structured data, summaries, and action items. AI that works off your own business data: pull the numbers out of PDFs and invoices, answer plain-English questions over your records, and turn every meeting into a clean list of decisions and to-dos.</p>
-      </div>
-    </div>
-    <div class="services-grid">
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
-        <h3>Operations &amp; Automation</h3>
-        <p>Inventory counts, email workflows, scheduling, weekly reports — automated. Your team stops re-keying numbers between spreadsheets.</p>
-      </div>
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
-        <h3>Dashboards &amp; Reporting</h3>
-        <p>One dashboard instead of five spreadsheets and a gut feeling. KPI reports that update themselves, so you always know where the business stands.</p>
-      </div>
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-        <h3>Custom Internal Tools</h3>
-        <p>Software built for how your business actually works — phone apps, desktop tools, manager dashboards. No SaaS subscription, no forcing your process into someone else's box.</p>
-      </div>
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
-        <h3>Data Cleanup &amp; Integration</h3>
-        <p>Messy records, duplicate data, systems that don't talk? I clean it, connect it, and turn it into one source of truth you can actually decide from.</p>
-      </div>
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></div>
-        <h3>Web Scraping &amp; Data Collection</h3>
-        <p>The data you need is online but has no download button — competitor pricing, public records, government sites. I build collectors that gather and structure it for you.</p>
-      </div>
-      <div class="svc">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
-        <h3>Websites &amp; Online Booking</h3>
-        <p>A site built for local search and for phones, where customers book without calling. Connected to the booking and review tools you already use.</p>
-      </div>
-      <div class="svc quiet">
-        <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
-        <h3>Civic &amp; Public-Records Data</h3>
-        <p>Large-scale public-records pipelines, turnout and targeting models, and civic data platforms for campaigns, newsrooms, and researchers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CASE STUDIES -->
 <section id="work">
   <div class="wrap">
@@ -503,63 +98,71 @@
       <p>What these systems replaced, and what they delivered. Clients named only with their permission.</p>
     </div>
 
-    <!-- FEATURE 1 -->
-    <article class="feature">
-      <div class="left">
+    <div class="case-grid">
+      <!-- CASE 1 -->
+      <article class="case">
+        <a class="shot shot--illus" href="/work/coffee-roaster-inventory/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/work/coffee-roaster-inventory/cover.svg" width="1600" height="1000" loading="lazy" decoding="async" alt="Illustration: an inventory count screen on a phone beside a manager dashboard.">
+          <span class="shot-tag">Illustration</span>
+        </a>
         <span class="tag">Operations &amp; Automation</span>
-        <h3>Paper inventory → a system that runs itself</h3>
+        <h3><a href="/work/coffee-roaster-inventory/">Paper inventory → a system that runs itself</a></h3>
         <span class="client-pill">A multi-location specialty coffee roaster · ongoing</span>
-      </div>
-      <div class="right">
-        <div class="pwb"><div class="lab">The problem</div><p>Staff counted inventory on paper and re-keyed it by hand every week.</p></div>
-        <div class="pwb"><div class="lab">What I built</div><p>An offline-first inventory app employees install on their phones. Every count writes to both a permanent ledger and the live ordering grid, with automatic weekly rollover, one-click setup for new locations, and a manager command-center dashboard. Plus email automation across the company's accounts and a searchable employee manual built from 16 source documents.</p></div>
-        <div class="pwb result"><div class="result-box"><div class="lab">The result</div><p>Paper counts replaced with a phone tap · weekly rollover automated · live across locations.</p></div></div>
-      </div>
-    </article>
+        <p class="res">Paper counts replaced with a phone tap · weekly rollover automated · live across locations.</p>
+        <div class="case-links">
+          <a class="inline" href="/work/coffee-roaster-inventory/">Read the case study →</a>
+        </div>
+      </article>
 
-    <!-- FEATURE 2 -->
-    <article class="feature">
-      <div class="left">
+      <!-- CASE 2 -->
+      <article class="case">
+        <a class="shot shot--illus" href="/work/medical-practice-platform/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/work/medical-practice-platform/cover.svg" width="1600" height="1000" loading="lazy" decoding="async" alt="Illustration: a daily report screen with KPI tiles, a schedule strip and a trend chart.">
+          <span class="shot-tag">Illustration</span>
+        </a>
         <span class="tag">Operations Platform</span>
-        <h3>10 disconnected systems → one platform</h3>
+        <h3><a href="/work/medical-practice-platform/">10 disconnected systems → one platform</a></h3>
         <span class="client-pill">A multi-location medical practice</span>
-      </div>
-      <div class="right">
-        <div class="pwb"><div class="lab">The problem</div><p>The practice ran on 10 separate systems. Prepping a single patient-day took two full days of manual work.</p></div>
-        <div class="pwb"><div class="lab">What I built</div><p>One platform for scheduling, check-in, KPI tracking, and daily reports. ETL pipelines pull live data straight from their practice-management software into a 30+ metric reporting framework.</p></div>
-        <div class="pwb result"><div class="result-box"><div class="lab">The result</div><p>2 days of manual prep → 30 minutes · ~30+ hours/week of manual data collection eliminated.</p></div></div>
-      </div>
-    </article>
+        <p class="res">2 days of manual prep → 30 minutes · ~30+ hours/week of manual data collection eliminated.</p>
+        <div class="case-links">
+          <a class="inline" href="/work/medical-practice-platform/">Read the case study →</a>
+        </div>
+      </article>
 
-    <!-- FEATURE 3 -->
-    <article class="feature">
-      <div class="left">
+      <!-- CASE 3 -->
+      <article class="case">
+        <a class="shot" href="/work/bladed-barbers/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/work/bladed-barbers/cover-800.webp"
+               srcset="/assets/work/bladed-barbers/cover-800.webp 800w, /assets/work/bladed-barbers/cover-1600.webp 1600w"
+               sizes="(max-width: 680px) 100vw, 506px" width="1600" height="1000" loading="lazy" decoding="async" alt="The Bladed Barbers home page on a desktop screen, with a Book now button in the header.">
+        </a>
         <span class="tag">Websites &amp; Online Booking</span>
-        <h3>A parked domain → a site that takes bookings</h3>
+        <h3><a href="/work/bladed-barbers/">A parked domain → a site that takes bookings</a></h3>
         <span class="client-pill">Bladed Barbers · Schaumburg, IL · ongoing</span>
-        <div style="margin-top:1.1rem;"><a href="https://bladedbarbers.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;border-bottom:1px solid transparent;">Visit the live site ↗</a></div>
-      </div>
-      <div class="right">
-        <div class="pwb"><div class="lab">The problem</div><p>The shop's domain showed a registrar's ad page.</p></div>
-        <div class="pwb"><div class="lab">What I built</div><p>A site where every Book button opens the shop's calendar without leaving the page, for the shop or for one barber. The Google rating and reviews come straight from Google, and new gallery photos come in from a shared folder the owners drop them into. Plus search-ready pages, a launch plan, and designs for flyers, business cards, and a counter card with a QR code for reviews.</p></div>
-        <div class="pwb result"><div class="result-box"><div class="lab">The result</div><p>Live at bladedbarbers.com · booking from every page · Google reviews on the site · 270 automated checks before any change goes live.</p></div></div>
-      </div>
-    </article>
+        <p class="res">Live at bladedbarbers.com · booking from every page · Google reviews on the site · 270 automated checks before any change goes live.</p>
+        <div class="case-links">
+          <a class="inline" href="/work/bladed-barbers/">Read the case study →</a>
+          <a class="inline" href="https://bladedbarbers.com" target="_blank" rel="noopener">Visit the live site ↗</a>
+        </div>
+      </article>
 
-    <!-- FEATURE 4 -->
-    <article class="feature">
-      <div class="left">
+      <!-- CASE 4 -->
+      <article class="case">
+        <a class="shot" href="/work/follow-the-money-il/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/work/follow-the-money-il/cover-800.webp"
+               srcset="/assets/work/follow-the-money-il/cover-800.webp 800w, /assets/work/follow-the-money-il/cover-1600.webp 1600w"
+               sizes="(max-width: 680px) 100vw, 506px" width="1600" height="1000" loading="lazy" decoding="async" alt="A Follow The Money IL analytics page showing contributions by state and by city.">
+        </a>
         <span class="tag">Data Platform</span>
-        <h3>A 6.4-million-row public data platform</h3>
+        <h3><a href="/work/follow-the-money-il/">A 6.4-million-row public data platform</a></h3>
         <span class="client-pill">Follow The Money IL · my own project</span>
-        <div style="margin-top:1.1rem;"><a href="https://www.followthemoneyil.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;border-bottom:1px solid transparent;">Visit the live site ↗</a></div>
-      </div>
-      <div class="right">
-        <div class="pwb"><div class="lab">The problem</div><p>Illinois and federal campaign-finance data is public but nearly impossible to actually search.</p></div>
-        <div class="pwb"><div class="lab">What I built</div><p>A platform that ingests state filings and federal FEC data on scheduled syncs and makes all of it searchable, with donor and network analytics on top.</p></div>
-        <div class="pwb result"><div class="result-box"><div class="lab">The result</div><p>6.4M+ receipt rows · 530K+ filing totals · 1.3M+ donor-analytics rows · live in production.</p></div></div>
-      </div>
-    </article>
+        <p class="res">6.4M+ receipt rows · 530K+ filing totals · 1.3M+ donor-analytics rows · live in production.</p>
+        <div class="case-links">
+          <a class="inline" href="/work/follow-the-money-il/">Read the case study →</a>
+          <a class="inline" href="https://www.followthemoneyil.com" target="_blank" rel="noopener">Visit the live site ↗</a>
+        </div>
+      </article>
+    </div>
 
     <!-- ALSO BUILT -->
     <div class="also">
@@ -569,6 +172,89 @@
         <span class="chip">Board-of-trustees financial ETL pipeline for academic research</span>
         <span class="chip">Honors thesis: statistical analysis of 484,630 villages</span>
         <span class="chip">Monte Carlo robustness study (ANOVA)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Services</div>
+      <h2>What I do</h2>
+      <p>Your data and your day-to-day should work for you, not the other way around.</p>
+    </div>
+
+    <!-- OFFER: OPERATIONS SOFTWARE -->
+    <div class="offer-row">
+      <div class="offer-head">
+        <h3>Operations software</h3>
+        <p>Apps and automations that replace paper counts, re-keying and scattered spreadsheets.</p>
+        <a class="inline" href="/work/coffee-roaster-inventory/">See the inventory app →</a>
+      </div>
+      <div class="offer-svcs">
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <h4>Operations &amp; Automation</h4>
+          <p>Inventory counts, email workflows, scheduling, weekly reports — automated. Your team stops re-keying numbers between spreadsheets.</p>
+        </div>
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+          <h4>Custom Internal Tools</h4>
+          <p>Software built for how your business actually works — phone apps, desktop tools, manager dashboards. No SaaS subscription, no forcing your process into someone else's box.</p>
+        </div>
+        <div class="svc">
+          <div class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6 12 3z"/><path d="M19 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg></div>
+          <h4>AI &amp; Document Intelligence</h4>
+          <p>Turn documents, emails, and recorded meetings into structured data, summaries, and action items. AI that works off your own business data: pull the numbers out of PDFs and invoices, answer plain-English questions over your records, and turn every meeting into a clean list of decisions and to-dos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFER: WEBSITES AND BOOKING -->
+    <div class="offer-row">
+      <div class="offer-head">
+        <h3>Websites and booking</h3>
+        <a class="inline" href="/work/bladed-barbers/">See Bladed Barbers →</a>
+      </div>
+      <div class="offer-svcs">
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+          <h4>Websites &amp; Online Booking</h4>
+          <p>A site built for local search and for phones, where customers book without calling. Connected to the booking and review tools you already use.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFER: DATA PLATFORMS -->
+    <div class="offer-row">
+      <div class="offer-head">
+        <h3>Data platforms</h3>
+        <p>Pipelines and dashboards that pull scattered records into one place.</p>
+        <a class="inline" href="/work/follow-the-money-il/">See Follow The Money IL →</a>
+      </div>
+      <div class="offer-svcs">
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+          <h4>Dashboards &amp; Reporting</h4>
+          <p>One dashboard instead of five spreadsheets and a gut feeling. KPI reports that update themselves, so you always know where the business stands.</p>
+        </div>
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+          <h4>Data Cleanup &amp; Integration</h4>
+          <p>Messy records, duplicate data, systems that don't talk? I clean it, connect it, and turn it into one source of truth you can actually decide from.</p>
+        </div>
+        <div class="svc">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h4>Web Scraping &amp; Data Collection</h4>
+          <p>The data you need is online but has no download button — competitor pricing, public records, government sites. I build collectors that gather and structure it for you.</p>
+        </div>
+        <div class="svc quiet">
+          <div class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+          <h4>Civic &amp; Public-Records Data</h4>
+          <p>Large-scale public-records pipelines, turnout and targeting models, and civic data platforms for campaigns, newsrooms, and researchers.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -649,7 +335,7 @@
 
         <div class="form-row">
           <label for="f-pain">What's your biggest operational pain point right now?</label>
-          <textarea id="f-pain" name="pain_point" required placeholder="e.g. We re-key inventory by hand every week · our reports take two days to pull · our systems don't talk to each other · we need a plan for post-quantum encryption…"></textarea>
+          <textarea id="f-pain" name="pain_point" required placeholder="e.g. We re-key inventory by hand every week · our reports take two days to pull · our systems don't talk to each other…"></textarea>
         </div>
 
         <button type="submit" id="submit-btn" class="btn btn-primary">Send &amp; see next steps</button>
