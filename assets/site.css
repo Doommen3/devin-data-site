@@ -221,7 +221,8 @@ a.inline:hover { border-bottom-color: var(--accent); }
 
 /* ---------- ALSO BUILT ---------- */
 .also { margin-top: 2.5rem; }
-.also-row { display: grid; grid-template-columns: 330px 1fr; gap: 1.5rem; align-items: start; }
+.also-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.also-row .chips { grid-column: 1 / -1; }
 .case--tile { padding: 1.2rem; border-radius: 16px; }
 .case--tile > .shot { margin: -0.55rem -0.55rem 1.1rem; border-radius: 10px; }
 .case--tile .tag { margin-bottom: 0.6rem; }
@@ -330,6 +331,9 @@ footer a { color: var(--accent); text-decoration: none; }
   .offer-go { margin-top: 0; }
   .offer-row { grid-template-columns: 1fr; gap: 1.5rem; }
   .case-grid--mini { grid-template-columns: 1fr; }
+  .also-row { grid-template-columns: 1fr; gap: 0.9rem; }
+  .case--tile { display: grid; grid-template-columns: 200px 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 1.2rem; justify-items: start; padding: 0.75rem; }
+  .case--tile > .shot { grid-row: 1 / 5; justify-self: stretch; align-self: start; margin: 0; }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .proof-inner { grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1rem; }
   .proof-item:nth-child(4)::before, .proof-item:nth-child(1)::before { display: none; }
@@ -348,7 +352,8 @@ footer a { color: var(--accent); text-decoration: none; }
   .case-grid { grid-template-columns: 1fr; }
   .case { padding: 1.4rem; }
   .case > .shot { margin: -0.7rem -0.7rem 1.3rem; }
-  .also-row { grid-template-columns: 1fr; }
+  .case--tile { display: flex; }
+  .case--tile > .shot { align-self: stretch; }
   .case-hero .live { display: table; margin: 0.9rem 0 0; }
   .proof-inner { grid-template-columns: repeat(2, 1fr); }
   .proof-item::before { display: none !important; }
